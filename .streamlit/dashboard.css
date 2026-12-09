@@ -225,19 +225,26 @@ main [data-testid="stMarkdownContainer"] ol > li::marker {
 }
 
 /* Streamlit sets cell alignment inline based on its data type. */
-.st-key-evaluation-table th,
-.st-key-evaluation-table td:not(:last-child) {
+[class*="st-key-data-table-"] table {
+    width: 100%;
+}
+
+[class*="st-key-data-table-"] th,
+[class*="st-key-data-table-"] td {
     padding-inline: 0.65rem !important;
+    vertical-align: middle;
+}
+
+[class*="st-key-data-table-"] th,
+[class*="st-key-data-table-"] td:not(:first-child) {
     text-align: center !important;
 }
 
-.st-key-evaluation-table th {
-    vertical-align: middle;
+[class*="st-key-data-table-"] th {
     font-weight: 650;
 }
 
-.st-key-evaluation-table td:nth-child(2),
-.st-key-evaluation-table td:nth-child(3) {
+[class*="st-key-data-table-"] td:not(:first-child) {
     font-variant-numeric: tabular-nums;
 }
 

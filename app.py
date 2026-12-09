@@ -7,6 +7,7 @@ Studi Kasus: 27 Kabupaten/Kota di Provinsi Jawa Barat (Dataset Ookla Speedtest)
 import os
 import json
 import pickle
+import re
 from base64 import b64encode
 from math import ceil
 from pathlib import Path
@@ -137,6 +138,21 @@ def _prediction_chart(data, slope, intercept, speed, prediction, actual):
         </div>
     </figure>
     """
+
+def _plain_cell(value):
+    """Format one cell as text and escape markdown, which st.table would interpret."""
+    if isinstance(value, float) and value.is_integer():
+        value = int(value)
+    return re.sub(r"([\\`*_>~|\[\]])", r"\\\1", str(value))
+
+
+def _data_table(frame, key):
+    """Render a table whose headers can be centered (st.dataframe draws on a canvas)."""
+    plain = frame.map(_plain_cell)
+    plain.columns = [_plain_cell(column) for column in frame.columns]
+    with st.container(key=f"data-table-{key}"):
+        st.table(plain, border="horizontal", hide_index=True)
+
 
 df = load_data()
 params = load_model_params()
@@ -307,8 +323,7 @@ elif menu == EVALUASI:
             "Akar rata-rata kuadrat galat",
         ),
     ], columns=["Metrik", "Latih (80%)", "Uji (20%)", "Keterangan"])
-    with st.container(key="evaluation-table"):
-        st.table(eval_table, border="horizontal", hide_index=True)
+    _data_table(eval_table, "evaluation")
 
     col_kiri, col_kanan = st.columns([1, 1.35], gap="large")
     with col_kiri:
@@ -340,13 +355,14 @@ elif menu == STATISTIK:
             with st.container(border=True):
                 st.subheader("Ringkasan pengukuran")
                 st.caption("216 observasi di Jawa Barat")
-                st.dataframe(
-                    df_desc, width="stretch", hide_index=True, row_height=40,
-                    column_order=["Variabel", "N", "Mean", "Median", "Std Dev"],
-                    column_config={"Mean": "Rata-rata", "Std Dev": "Simpangan baku"},
+                _data_table(
+                    df_desc[["Variabel", "N", "Mean", "Median", "Std Dev"]].rename(
+                        columns={"Mean": "Rata-rata", "Std Dev": "Simpangan baku"}
+                    ),
+                    "summary",
                 )
                 with st.expander("Tabel lengkap: rentang, kuartil, dan distribusi"):
-                    st.dataframe(df_desc, width="stretch", hide_index=True, row_height=40)
+                    _data_table(df_desc, "full-statistics")
 
         with st.container(key="statistics-notes"):
             st.subheader("Yang terlihat dari data")
@@ -396,7 +412,7 @@ elif menu == PROBABILITAS:
         est_file = os.path.join(BASE_DIR, 'tabel_estimasi_parameter.csv')
         if os.path.exists(est_file):
             df_est = pd.read_csv(est_file)
-            st.dataframe(df_est, use_container_width=True)
+            _data_table(df_est, "estimation")
             
         st.markdown("""
         **Interpretasi Estimasi Parameter:**
@@ -417,7 +433,7 @@ elif menu == PROBABILITAS:
         hip_file = os.path.join(BASE_DIR, 'tabel_pengujian_hipotesis.csv')
         if os.path.exists(hip_file):
             df_hip = pd.read_csv(hip_file)
-            st.dataframe(df_hip, use_container_width=True)
+            _data_table(df_hip, "hypothesis")
             
         c_t1, c_t2, c_t3 = st.columns(3)
         c_t1.metric("Nilai t hitung", "7.2067")
@@ -439,7 +455,7 @@ elif menu == PROBABILITAS:
         sim_file = os.path.join(BASE_DIR, 'tabel_simulasi_probabilitas.csv')
         if os.path.exists(sim_file):
             df_sim = pd.read_csv(sim_file)
-            st.dataframe(df_sim, use_container_width=True)
+            _data_table(df_sim, "simulation")
             
         threshold_user = st.slider("Coba Simulasi Ambang Batas Kecepatan (Mbps):", min_value=10, max_value=80, value=30, step=5)
         if df is not None:
