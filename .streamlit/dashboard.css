@@ -1,3 +1,12 @@
+[data-testid="stApp"] {
+    --dashboard-muted: light-dark(#525852, #b8c6bf);
+    --dashboard-divider: light-dark(#d8d4cb, #3b4b44);
+    --dashboard-card: light-dark(#fffefb, #212e29);
+    --dashboard-tab: light-dark(#e3e0d9, #324842);
+    --dashboard-plot-point: light-dark(#8ba69a, #77988a);
+    --dashboard-plot-accent: light-dark(#253d39, #b7d8c7);
+}
+
 [data-testid="stMainBlockContainer"] {
     max-width: 77rem;
     padding-block: clamp(4.25rem, 8vh, 5rem) 2.75rem;
@@ -17,7 +26,7 @@ main [data-testid="stMarkdownContainer"] ol > li::marker {
     gap: 0.55rem 2rem;
     margin-bottom: 1.25rem;
     padding-bottom: 1.2rem;
-    border-bottom: 1px solid #d8d4cb;
+    border-bottom: 1px solid var(--dashboard-divider);
 }
 
 .dashboard-intro h1 {
@@ -38,7 +47,7 @@ main [data-testid="stMarkdownContainer"] ol > li::marker {
 
 .dashboard-scope span {
     display: block;
-    color: #525852;
+    color: var(--dashboard-muted);
     font-size: 0.875rem;
     font-weight: 400;
 }
@@ -124,12 +133,11 @@ main [data-testid="stMarkdownContainer"] ol > li::marker {
 }
 
 [data-testid="stSidebar"] [data-testid="stRadioOption"]:is(:hover, :has(input:checked)) {
-    background-color: #3a544d;
+    background-color: light-dark(#3a544d, #324842);
 }
 
 [data-testid="stTabs"] [role="tab"]:is(:hover, [aria-selected="true"]) {
-    color: #232422;
-    background-color: #e3e0d9;
+    background-color: var(--dashboard-tab);
 }
 
 [data-testid="stSidebar"] [data-testid="stRadioOption"]:has(input:checked) p,
@@ -149,7 +157,7 @@ main [data-testid="stMarkdownContainer"] ol > li::marker {
     align-items: center;
     justify-content: space-between;
     gap: 0.8rem 1.4rem;
-    background: #253d39;
+    background: light-dark(#253d39, #304d41);
     color: #faf9f6;
     border-radius: 0.25rem;
     padding: clamp(1rem, 2.5vw, 1.6rem);
@@ -204,7 +212,7 @@ main [data-testid="stMarkdownContainer"] ol > li::marker {
 
 .reading-grid dt {
     font-size: 0.8rem;
-    color: #525852;
+    color: var(--dashboard-muted);
 }
 
 .reading-grid dd {
@@ -236,7 +244,7 @@ main [data-testid="stMarkdownContainer"] ol > li::marker {
 .st-key-statistics-notes {
     margin-top: 1.25rem;
     padding-top: 1.25rem;
-    border-top: 1px solid #d8d4cb;
+    border-top: 1px solid var(--dashboard-divider);
 }
 
 .st-key-statistics-notes p {
@@ -248,9 +256,9 @@ main [data-testid="stMarkdownContainer"] ol > li::marker {
     gap: 0.75rem;
     padding: 1rem;
     margin: 0;
-    border: 1px solid #d8d4cb;
+    border: 1px solid var(--dashboard-divider);
     border-radius: 0.35rem;
-    background: #fffefb;
+    background: var(--dashboard-card);
 }
 
 .prediction-figure h3 {
@@ -263,7 +271,7 @@ main [data-testid="stMarkdownContainer"] ol > li::marker {
 }
 
 .prediction-figure figcaption > p {
-    color: #525852;
+    color: var(--dashboard-muted);
     font-size: 0.85rem;
 }
 
@@ -290,22 +298,22 @@ main [data-testid="stMarkdownContainer"] ol > li::marker {
 }
 
 .plot-legend .plot-dot {
-    background: #8ba69a;
+    background: var(--dashboard-plot-point);
 }
 
 .plot-legend .plot-line {
     width: 0.8rem;
     height: 2px;
     border-radius: 0;
-    background: #253d39;
+    background: var(--dashboard-plot-accent);
 }
 
 .plot-legend .plot-predicted {
-    background: #253d39;
+    background: var(--dashboard-plot-accent);
 }
 
 .plot-legend .plot-actual {
-    border: 1px solid #253d39;
+    border: 1px solid var(--dashboard-plot-accent);
 }
 
 .plot-area img {
@@ -316,7 +324,7 @@ main [data-testid="stMarkdownContainer"] ol > li::marker {
 }
 
 .plot-area p {
-    color: #525852;
+    color: var(--dashboard-muted);
     font-size: 0.8rem;
     font-variant-numeric: tabular-nums;
 }
@@ -332,8 +340,8 @@ main [data-testid="stMarkdownContainer"] ol > li::marker {
     gap: 0.2rem 1rem;
     margin-top: 1.25rem;
     padding-top: 0.8rem;
-    border-top: 1px solid #d8d4cb;
-    color: #525852;
+    border-top: 1px solid var(--dashboard-divider);
+    color: var(--dashboard-muted);
     font-size: 0.85rem;
 }
 

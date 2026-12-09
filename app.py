@@ -84,13 +84,29 @@ def _prediction_chart(data, slope, intercept, speed, prediction, actual):
     svg = f"""
     <svg xmlns="http://www.w3.org/2000/svg" width="480" height="208" viewBox="0 0 480 208">
         <style>
-            text {{ font: 13px system-ui, sans-serif; fill: #525852; }}
-            .plot-grid {{ stroke: #e2e3dc; }}
-            .plot-trend {{ stroke: #253d39; stroke-width: 1.75; }}
-            .plot-gap {{ stroke: #253d39; stroke-dasharray: 2 2; }}
-            .plot-observations {{ fill: #8ba69a; }}
-            .plot-predicted {{ fill: #253d39; stroke: #fffefb; stroke-width: 1.5; }}
-            .plot-actual {{ fill: #fffefb; stroke: #253d39; stroke-width: 1.5; }}
+            :root {{
+                --tick: #525852;
+                --grid: #e2e3dc;
+                --accent: #253d39;
+                --point: #8ba69a;
+                --surface: #fffefb;
+            }}
+            @media (prefers-color-scheme: dark) {{
+                :root {{
+                    --tick: #b8c6bf;
+                    --grid: #41544a;
+                    --accent: #b7d8c7;
+                    --point: #77988a;
+                    --surface: #212e29;
+                }}
+            }}
+            text {{ font: 13px system-ui, sans-serif; fill: var(--tick); }}
+            .plot-grid {{ stroke: var(--grid); }}
+            .plot-trend {{ stroke: var(--accent); stroke-width: 1.75; }}
+            .plot-gap {{ stroke: var(--accent); stroke-dasharray: 2 2; }}
+            .plot-observations {{ fill: var(--point); }}
+            .plot-predicted {{ fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }}
+            .plot-actual {{ fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; }}
         </style>
         {y_ticks}{x_ticks}
         <g class="plot-observations">{observations}</g>

@@ -2,21 +2,34 @@
 toolbarMode = "viewer"
 
 [theme]
-base = "light"
-primaryColor = "#253d39"
-backgroundColor = "#faf9f6"
-secondaryBackgroundColor = "#f0eeea"
-textColor = "#232422"
 font = "system-ui, sans-serif"
-borderColor = "#c9c6bf"
 baseRadius = "small"
 showWidgetBorder = true
 showSidebarBorder = false
 headingFontSizes = ["2.5rem", "1.75rem", "1.2rem", "1.05rem", "1rem", "0.9rem"]
 headingFontWeights = [650, 650, 650, 650, 650, 650]
 
+[theme.light]
+primaryColor = "#253d39"
+backgroundColor = "#faf9f6"
+secondaryBackgroundColor = "#f0eeea"
+textColor = "#232422"
+borderColor = "#c9c6bf"
+
+[theme.dark]
+primaryColor = "#8ac2a7"
+backgroundColor = "#18221e"
+secondaryBackgroundColor = "#23342c"
+textColor = "#edf3ef"
+borderColor = "#52645a"
+
 [theme.sidebar]
 backgroundColor = "#253d39"
 secondaryBackgroundColor = "#3a544d"
 textColor = "#faf9f6"
 primaryColor = "#d4e7dc"
+
+[theme.dark.sidebar]
+backgroundColor = "#202f28"
+secondaryBackgroundColor = "#324842"
+borderColor = "#52645a"
